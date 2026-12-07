@@ -5,9 +5,9 @@
 # Build
 
 ```bash
-git clone --recurse-submodules <reaplce-with-url-later>
+git clone --recurse-submodules <https://github.com/mefkek/gyROS.git>
 
 # alternative
-git clone <reaplce-with-url-later>
+git clone <https://github.com/mefkek/gyROS.git>
 git submodule update --init --recursive
 ```

@@ -14,17 +14,39 @@ git submodule update --init --recursive
 # building image
 docker build -t ros2_fossbot_edu FOSSBotEduSim
 docker build -t gyros -f Dockerfile .
+```
 
-# Gezebo and RViz2 test
+# Run
+
+```bash
+# Run container with no NVIDIA GPU
 docker run --rm -it \
-  --name fossbot_test \
+  --name gyros_container \
   --net=host \
   --privileged \
   -e DISPLAY=$DISPLAY \
   -e QT_X11_NO_MITSHM=1 \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   --device=/dev/dri:/dev/dri \
-  gyROS bash
+  gyros bash
 
+# Run conatiner with NVIDIA GPU
+docker run --rm -it \
+  --name gyros_container \
+  --net=host \
+  --privileged \
+  -e DISPLAY=$DISPLAY \
+  -e QT_X11_NO_MITSHM=1 \
+  -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  --env="NVIDIA_VISIBLE_DEVICES=all" \
+  --env="NVIDIA_DRIVER_CAPABILITIES=all" \
+  --env="__NV_PRIME_RENDER_OFFLOAD=1" \
+  --env="__GLX_VENDOR_LIBRARY_NAME=nvidia" \
+  --env="__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json" \
+  --env="__VK_LAYER_NV_optimus=NVIDIA_only" \
+  --device=/dev/dri:/dev/dri \
+  gyros bash
+
+# Gezebo and RViz2
 ros2 launch fossbot_educational_description single.launch.py
 ```

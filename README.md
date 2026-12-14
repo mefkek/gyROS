@@ -27,6 +27,7 @@ docker run --rm -it \
   -e DISPLAY=$DISPLAY \
   -e QT_X11_NO_MITSHM=1 \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  -v "$(pwd)/ws_gyros/src:/ros2_ws/src:rw" \
   --device=/dev/dri:/dev/dri \
   gyros bash
 
@@ -38,6 +39,7 @@ docker run --rm -it \
   -e DISPLAY=$DISPLAY \
   -e QT_X11_NO_MITSHM=1 \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  -v "$(pwd)/ws_gyros/src:/ros2_ws/src:rw" \
   --env="NVIDIA_VISIBLE_DEVICES=all" \
   --env="NVIDIA_DRIVER_CAPABILITIES=all" \
   --env="__NV_PRIME_RENDER_OFFLOAD=1" \
@@ -47,6 +49,18 @@ docker run --rm -it \
   --device=/dev/dri:/dev/dri \
   gyros bash
 
-# Gezebo and RViz2
+# Gazebo and RViz2
 ros2 launch fossbot_educational_description single.launch.py
+
+# Running the drive node
+cd /ros2_ws
+colcon build --symlink-install
+source /ros2_ws/install/setup.bash
+ros2 run gyros_control click_driver
 ```
+>[!TIP]
+>You can launch the simulation and run a node simultaneously by opening second container >terminal. To do this, open new terminal window and run:
+>```bash
+>docker exec -it gyros_container bash
+>```
+>Now you can launch the simulation in the first window and run a node in a second one.

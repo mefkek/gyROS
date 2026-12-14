@@ -59,7 +59,7 @@ source /ros2_ws/install/setup.bash
 ros2 run gyros_control click_driver
 ```
 >[!TIP]
->You can launch the simulation and run a node simultaneously by opening second container >terminal. To do this, open new terminal window and run:
+>You can launch the simulation and run a node simultaneously by opening second container terminal. To do this, open new terminal window and run:
 >```bash
 >docker exec -it gyros_container bash
 >```

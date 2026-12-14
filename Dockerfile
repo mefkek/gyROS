@@ -2,6 +2,10 @@ FROM ros2_fossbot_edu
 
 # Additional dependencies here
 
+USER root
+RUN apt-get update && apt-get install -y python3-tk && rm -rf /var/lib/apt/lists/*
+USER fossbot
+
 WORKDIR /ros2_ws
 RUN mkdir -p /ros2_ws/src
 

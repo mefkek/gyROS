@@ -11,12 +11,12 @@ from rclpy.node import Node
 """
 To launch:
 
-ros2 run gyros_display odom_plotter
+ros2 run gyros_display odom_plt
 """
 
 class OdomPlt(Node):
     def __init__(self):
-        super().__init__('odom_plotter')
+        super().__init__('odom_plt')
 
         self.get_logger().info('Initializing OdomPlt')
 

@@ -18,6 +18,10 @@ docker build -t gyros -f Dockerfile .
 
 # Run
 
+## Running a Docker Container
+
+### No NVIDIA GPU
+
 ```bash
 # Run container with no NVIDIA GPU
 docker run --rm -it \
@@ -30,6 +34,12 @@ docker run --rm -it \
   -v "$(pwd)/ws_gyros/src:/ros2_ws/src:rw" \
   --device=/dev/dri:/dev/dri \
   gyros bash
+```
+
+### With NVIDIA GPU
+
+```bash
+xhost +local:docker   # share display with docker
 
 # Run conatiner with NVIDIA GPU
 docker run --rm -it \
@@ -48,19 +58,41 @@ docker run --rm -it \
   --env="__VK_LAYER_NV_optimus=NVIDIA_only" \
   --device=/dev/dri:/dev/dri \
   gyros bash
+```
 
-# Gazebo and RViz2
-ros2 launch fossbot_educational_description single.launch.py
+## Building ROS2 nodes
 
-# Running the drive node
+```bash
 cd /ros2_ws
 colcon build --symlink-install
 source /ros2_ws/install/setup.bash
+```
+
+## Starting nodes
+
+### Gazebo and RViz2
+
+```bash
+ros2 launch fossbot_educational_description single.launch.py
+```
+
+### Running the drive node
+
+```bash
 ros2 run gyros_control click_driver
 ```
->[!TIP]
->You can launch the simulation and run a node simultaneously by opening second container terminal. To do this, open new terminal window and run:
->```bash
->docker exec -it gyros_container bash
->```
->Now you can launch the simulation in the first window and run a node in a second one.
+
+### Running the display node
+
+```bash
+ros2 run gyros_display odom_plt
+```
+
+> [!TIP]
+> You can launch the simulation and run a node simultaneously by opening second container terminal.
+> To do this, open new terminal window and run:
+>
+> ```bash
+> docker exec -it gyros_container bash
+> ```
+> Now you can launch the simulation in the first window and run a node in a second one.

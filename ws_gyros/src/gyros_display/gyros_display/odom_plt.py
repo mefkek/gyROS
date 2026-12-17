@@ -64,7 +64,7 @@ class OdomPlt(Node):
 
         fig.suptitle('gyROS Display: Odom Monitor')
         ax_pos.set_ylabel('Position [m]')
-        ax_pos.set_xlabel('Time [s]')
+        axes[-1].set_xlabel('Time [s]')
         ax_vel.set_ylabel('Velocity [m/s]')
 
         for ax in axes:

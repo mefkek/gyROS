@@ -21,8 +21,8 @@ git submodule update --init --recursive
 ```bash
 docker compose up --build
 ```
-> To stop the container push Ctrl+C in the log terminal
-> After you are finished, run
+To stop the container push Ctrl+C in the log terminal  
+After you are finished, run
 ```bash
 docker compose down
 ```

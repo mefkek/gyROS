@@ -1,0 +1,49 @@
+services:
+  sim:
+    build:
+      context: ./FOSSBotEduSim
+      dockerfile: Dockerfile
+    image: ros2_fossbot_edu
+    container_name: fossbot_sim
+    network_mode: host
+    ipc: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    command: >
+      bash -c "source /opt/ros/*/setup.bash &&
+               source /fossbot_ros2/ws_fossbot/install/setup.bash &&
+               ros2 launch fossbot_educational_description single.launch.py"
+
+  gyros:
+    build:
+      context: .
+      dockerfile: Dockerfile.gyros
+      args:
+        ROS_DISTRO: jazzy
+    image: gyros_image
+    container_name: gyros_nodes
+    depends_on:
+      - sim
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    working_dir: /ros2_ws
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./ws_gyros/src:/ros2_ws/src:rw
+    command: >
+      bash -c "colcon build --symlink-install &&
+               source /ros2_ws/install/setup.bash &&
+               ros2 launch gyros_control bringup.launch.py"

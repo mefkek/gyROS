@@ -20,11 +20,15 @@ class OdomPlt(Node):
 
         self.get_logger().info('Initializing OdomPlt')
 
-        # Potential parameters
-        self.max_points = 500       # maximum nr of points in the display
-        self.read_interval = 10     # odom read interval
-        self.disp_interval = 50     # plt update inreval
-        self.source = '/odom'       # source topic
+        self.declare_parameter('max_points', 512)
+        self.declare_parameter('odom_queue_depth', 10)
+        self.declare_parameter('display_fps', 30)
+        self.declare_parameter('source_topic', '/odom')
+
+        self.max_points = self.get_parameter('max_points').value
+        self.odom_queue_depth = self.get_parameter('odom_queue_depth').value
+        self.disp_interval = 1/self.get_parameter('display_fps').value
+        self.source = self.get_parameter('source_topic').value
 
         self.tims = deque(maxlen=self.max_points)
         self.px = deque(maxlen=self.max_points)
@@ -38,11 +42,11 @@ class OdomPlt(Node):
             Odometry,
             self.source,
             self.odom_callback,
-            self.read_interval
+            self.odom_queue_depth
         )
 
         self.get_logger().info(
-            f'Listening to \'{self.source}\' at {1000 / self.read_interval} Hz'
+            f'Listening to \'{self.source}\''
         )
 
     def odom_callback(self, msg):

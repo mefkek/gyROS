@@ -8,11 +8,16 @@ class ClickDriverNode(Node):
     def __init__(self):
         super().__init__('click_driver')
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
-        self.linear_speed = 0.0
-        self.target_speed = 0.25  # Driving speed
 
-        self.width = 400
-        self.height = 400
+        self.declare_parameter('target_speed', 0.25)
+        self.declare_parameter('window_width', 400)
+        self.declare_parameter('window_height', 400)
+
+        self.linear_speed = 0.0
+        self.target_speed = self.get_parameter('target_speed').value
+
+        self.width = self.get_parameter('window_width').value
+        self.height = self.get_parameter('window_height').value
         self.mid_y = self.height // 2
 
         self.root = tk.Tk()

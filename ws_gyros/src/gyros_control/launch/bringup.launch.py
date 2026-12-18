@@ -12,12 +12,22 @@ def generate_launch_description():
             output='screen',
             # Closing this node will close other ones
             on_exit=Shutdown(),
+            parameters=[
+                {'target_speed': 0.3},
+                {'window_width': 400},
+                {'window_height': 400},
+            ]
         ),
         Node(
             package='gyros_display',
             executable='odom_plt',
             name='odom_plt',
             output='screen',
-            # parameters=[{'example': 1.0}],
+            parameters=[
+                {'max_points': 512},
+                {'odom_queue_depth': 10},
+                {'display_fps': 30},
+                {'source_topic': '/odom'},
+            ],
         ),
     ])
